@@ -52,17 +52,19 @@ def table(info):
         table.add_row("GPU", "", temp, str(i))
 
     for i, disk in enumerate(info['disk']):
-        usage = int(disk.get('used', 0) / disk.get('total', 1) * 100)
+        usage = int(disk.get('used', 0) / (disk.get('total') or 1) * 100)
         usage = str(usage) + '%'
         table.add_row("DISK", Padding("disk " + str(i), (0, 1)), usage, "")
 
-    ram_usage = int(info['mem'].get('used', 0) / info['mem'].get('total', 1) * 100)
+    ram_usage = int(info['mem'].get('used', 0) / (info['mem'].get('total') or 1) * 100)
     ram_usage = str(ram_usage) + '%'
     table.add_row("RAM", Padding("ram", (0, 1)), ram_usage, "")
 
-    table.add_row("NET", Padding("received", (0, 1)), str(info['net'].get('in', '0')) + "MB", "")
-    table.add_row("NET", Padding("sent", (0, 1)), str(info['net'].get('out', '0')) + "MB", "")
+    table.add_row("NET", Padding("received", (0, 1)), str(info['net'].get('in', '0')) + " MiB", "")
+    table.add_row("NET", Padding("sent", (0, 1)), str(info['net'].get('out', '0')) + " MiB", "")
 
+    if not info.get("is_alive", True):
+        table.add_row("Stale", "", "Read failed", "")
     return Panel(
         Align.center(table),
         box=box.ROUNDED,
