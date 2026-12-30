@@ -2,6 +2,8 @@
 
 A live terminal monitor and a single-sample JSON command for CPU, memory, disk, network and optional NVIDIA GPU counters.
 
+[Python package](setup.py) · [Dependencies](requirements.txt) · [Tests](tests) · [License](LICENSE)
+
 ## Get one reading
 
 Install this checkout with `python -m pip install .` (Python 3.8+). These flags describe this source tree. If you have an older release installed, check `shows --help`.
